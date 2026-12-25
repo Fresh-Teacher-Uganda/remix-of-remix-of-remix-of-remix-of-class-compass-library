@@ -19,7 +19,6 @@ import { useRouteStylesheets, warmRouteStylesheets } from '@/lib/route-styleshee
 import { MORE_DOCUMENTS, moreDocumentsClass } from '@/data/more-documents';
 import { ClassHubSections } from '@/components/class-hub-sections';
 import type { ClassHubData } from '@/lib/class-hubs';
-import { loadClassHubCollections } from '@/lib/class-hub-collections';
 import { pageSeo, pageTrail } from '@/lib/page-seo';
 import { breadcrumbJsonLd, pageMeta } from '@/lib/site';
 
@@ -50,7 +49,7 @@ export const Route = createFileRoute('/$')({
     const path = (params._splat ?? '').replace(/\/+$/, '');
     if (path === 'index.html' || path === 'index') throw redirect({ to: '/', statusCode: 301 });
     const hub = classHubs[`../data/class-hubs/${path}.json`];
-    if (hub) return { path, kind: 'hub' as const, data: await loadClassHubCollections(hub.default) };
+    if (hub) return { path, kind: 'hub' as const, data: hub.default };
     const entry = manifest[path as keyof typeof manifest];
     if (!entry) {
       const legacy = legacyManifest[path as keyof typeof legacyManifest];

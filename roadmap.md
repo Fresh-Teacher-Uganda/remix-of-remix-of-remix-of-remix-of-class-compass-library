@@ -1,10 +1,5 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
-# Class examination and holiday cards
-
-- [x] Show actual collection items in the same scrolling sections as other class resources.
-- [ ] Verify all class collections, document navigation, and phone appearance.
-
 # Document viewer loading
 
 - [ ] Keep one loading indicator and cancel pending pop-up startup on Back or Close.

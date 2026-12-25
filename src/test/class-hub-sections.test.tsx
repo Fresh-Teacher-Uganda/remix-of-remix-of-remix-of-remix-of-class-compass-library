@@ -12,7 +12,7 @@ describe('Stacked-sections class page', () => {
   it.each(Object.entries(classHubs))('keeps every class destination in %s', (_path, module) => {
     const data = module.default;
     const { container } = render(<ClassHubSections data={data} />);
-    const expected = data.menus.flatMap(menu => menu.items.flatMap(item => 'href' in item ? [item.href] : []));
+    const expected = data.menus.flatMap(menu => menu.href ? [menu.href] : menu.items.flatMap(item => 'href' in item ? [item.href] : []));
     const shown = Array.from(container.querySelectorAll('a[href]'), link => link.getAttribute('href'));
     expect(shown).toEqual(expect.arrayContaining(expected));
   });
@@ -20,11 +20,11 @@ describe('Stacked-sections class page', () => {
   it('shows every section at once, with nothing to switch between', () => {
     render(<ClassHubSections data={hub} />);
     expect(screen.queryByRole('tab')).toBeNull();
-    const sizes = { Examinations: 0, 'Holiday Packages': 0, 'Lesson Notes': 6, 'Past Papers': 8, 'Schemes of Work': 6, More: 3 };
+    const sizes = { 'Lesson Notes': 6, 'Past Papers': 8, 'Schemes of Work': 6, More: 3 };
     for (const [name, count] of Object.entries(sizes)) {
       const section = screen.getByRole('region', { name });
       expect(section).toBeVisible();
-      expect(within(section).queryAllByRole('link')).toHaveLength(count);
+      expect(within(section).getAllByRole('link')).toHaveLength(count);
     }
     expect(within(screen.getByRole('region', { name: 'Past Papers' })).getByRole('link', { name: 'Kiswahili Past Papers' })).toHaveTextContent(/^Kiswahili$/);
   });
