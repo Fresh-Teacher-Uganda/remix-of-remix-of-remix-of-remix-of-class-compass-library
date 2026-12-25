@@ -18,6 +18,7 @@ import type { ResourceRecord } from '@/lib/resources';
 import { useRouteStylesheets, warmRouteStylesheets } from '@/lib/route-stylesheets';
 import { MORE_DOCUMENTS, moreDocumentsClass } from '@/data/more-documents';
 import { ClassHub } from '@/components/class-hub';
+import { ClassHubTabs } from '@/components/class-hub-tabs';
 import type { ClassHubData } from '@/lib/class-hubs';
 import { pageSeo, pageTrail } from '@/lib/page-seo';
 import { breadcrumbJsonLd, pageMeta } from '@/lib/site';
@@ -42,8 +43,14 @@ async function hydratePage<T extends { items: ResourceRecord[] }>(page: StaticPa
   return { ...rest, items } as unknown as T & { recoverySource?: string };
 }
 
+// Trial of the tabs-and-cards class page; every other class keeps the dropdown hub for comparison.
+const TABBED_HUBS = new Set(['p6.html']);
+
 export const Route = createFileRoute('/$')({
-  validateSearch: browsingContext,
+  validateSearch: (search: Record<string, unknown>): ReturnType<typeof browsingContext> & { tab?: string } => ({
+    ...browsingContext(search),
+    ...(typeof search['tab'] === 'string' ? { tab: search['tab'] } : {}),
+  }),
   staticData: { sitemap: true },
   loader: async ({ params }) => {
     const path = (params._splat ?? '').replace(/\/+$/, '');
@@ -111,6 +118,8 @@ function PageSkeleton() {
   const pathname = useRouterState({ select: state => state.location.pathname });
   const path = pathname.replace(/^\/+|\/+$/g, '');
   const hub = classHubs[`../data/class-hubs/${path}.json`];
+  const tab = useRouterState({ select: state => new URLSearchParams(state.location.searchStr).get('tab') ?? undefined });
+  if (hub && TABBED_HUBS.has(path)) return <ClassHubTabs key={path} data={hub.default} tab={tab} />;
   if (hub) return <ClassHub key={path} data={hub.default} />;
   const entry = legacyManifest[path as keyof typeof legacyManifest];
   return entry?.count === 0 ? <MenuSkeleton variant={menuVariantFor(path)} /> : <DocumentsSkeleton />;
@@ -120,7 +129,11 @@ function LegacyResource() {
   const result = Route.useLoaderData();
   // Retain route isolation without making stylesheet readiness a content gate.
   useRouteStylesheets(result.kind === 'hub' ? [] : result.kind === 'legacy' ? result.data.links : resourceStylesheets);
-  const page = result.kind === 'hub' ? <ClassHub key={result.path} data={result.data} /> : result.kind === 'legacy'
+  const { tab } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const page = result.kind === 'hub' ? TABBED_HUBS.has(result.path)
+    ? <ClassHubTabs key={result.path} data={result.data} tab={tab} onTabChange={next => void navigate({ to: '.', search: previous => ({ ...previous, tab: next }), replace: true, resetScroll: false })} />
+    : <ClassHub key={result.path} data={result.data} /> : result.kind === 'legacy'
     ? hasDirectDocumentLayout(result.data)
       ? <LegacyDocumentPage key={result.path} data={result.data} fragments={result.fragments} />
       : <LegacyPage key={result.path} data={result.data} fragments={result.fragments} moreDocuments={moreFor(result.path)} />

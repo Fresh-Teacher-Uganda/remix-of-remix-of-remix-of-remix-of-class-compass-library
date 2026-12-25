@@ -241,3 +241,42 @@ html.dark .class-hub hr.style1 { border-top-color: var(--border); }
 
 /* NEW! sticker text: red so it reads on the yellow star in both themes. */
 .class-hub .class-resource-new, .class-hub .class-resource-new span, html.dark .class-hub .btn-info .class-resource-new span { color: #d00000 !important; }
+
+/* Class page with resource-type tabs and subject cards (trial on Primary Six; other classes keep the dropdown hub above). */
+.class-tabs { --class-tabs-accent: var(--catalog-link); --class-tabs-soft: var(--catalog-active); box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 14px 20px 88px; font-family: Rubik, sans-serif; font-size: 15px; line-height: 1.4; text-align: left; color: var(--foreground); }
+.class-tabs *, .class-tabs *::before, .class-tabs *::after { box-sizing: border-box; }
+.class-tabs a { text-decoration: none; }
+.class-tabs a:focus-visible, .class-tabs button:focus-visible { outline: 2px solid var(--class-tabs-accent); outline-offset: 2px; }
+.class-tabs__back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; font-weight: 500; color: var(--class-tabs-accent); }
+.class-tabs__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-top: 4px; }
+.class-tabs__head h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--foreground); }
+.class-tabs__head p { margin: 2px 0 0; font-size: 14px; color: var(--muted-foreground); }
+.class-tabs__quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.class-tabs__quick a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in oklab, var(--class-tabs-accent) 40%, transparent); border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 500; color: var(--class-tabs-accent); transition: background-color 0.15s; }
+.class-tabs__quick a:hover { background: var(--class-tabs-soft); }
+.class-tabs__new { padding: 1px 7px; border-radius: 999px; background: var(--resource-new-burst); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--resource-new-text); }
+.class-tabs__list { display: flex; gap: 4px; margin-top: 16px; padding: 4px; overflow-x: auto; border-radius: 14px; background: var(--muted); scrollbar-width: none; }
+.class-tabs__tab { display: inline-flex; flex: 1 0 auto; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--muted-foreground); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.class-tabs__tab:hover { color: var(--foreground); }
+.class-tabs__tab[data-state="active"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 3px color-mix(in oklab, var(--foreground) 16%, transparent); }
+.class-tabs__tab-count { display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 8%, transparent); font-size: 12px; }
+.class-tabs__tab[data-state="active"] .class-tabs__tab-count { background: var(--class-tabs-soft); color: var(--class-tabs-accent); }
+.class-tabs__panel[data-state="inactive"] { display: none; }
+.class-tabs__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.class-tabs__card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 100%; min-height: 72px; padding: 12px 14px; border: 1px solid var(--catalog-border); border-radius: 14px; background: var(--card); color: var(--foreground); transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.class-tabs__card:hover { border-color: var(--class-tabs-accent); box-shadow: 0 6px 16px color-mix(in oklab, var(--class-tabs-accent) 16%, transparent); transform: translateY(-1px); }
+.class-tabs__icon { display: grid; flex: 0 0 40px; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--class-tabs-soft); color: var(--class-tabs-accent); }
+.class-tabs__text { display: block; min-width: 0; }
+.class-tabs__name { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.class-tabs__details { display: block; margin-top: 2px; font-size: 13px; color: var(--muted-foreground); }
+@media (min-width: 560px) {
+  .class-tabs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .class-tabs__card { flex-direction: row; align-items: center; gap: 12px; }
+}
+@media (min-width: 900px) {
+  .class-tabs__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .class-tabs__card, .class-tabs__tab, .class-tabs__quick a { transition: none; }
+  .class-tabs__card:hover { transform: none; }
+}
