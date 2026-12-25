@@ -93,6 +93,9 @@
 
 # AdSense coverage and navigation
 
+- [x] Emit the exact AdSense script in GitHub Pages HTML, preserving preview and legal-page safeguards; 63 focused tests and homepage/class/Radio preview checks pass, build OK.
+- [ ] Deploy the updated export to fresh-teacher.github.io and request AdSense verification (waits on the owner's GitHub Pages deployment and AdSense account).
+
 - [x] Remove document-only ad eligibility; production defaults on without relying on an unset build flag, preserving preview and legal-page safeguards.
 - [x] Use one shared script and visible-slot request flow across all four sections; navigation gets fresh elements, without timed refreshes.
 - [x] Add Radio, TV, Games and Library homepage placements outside players and controls; remove fixed-height creative clipping.

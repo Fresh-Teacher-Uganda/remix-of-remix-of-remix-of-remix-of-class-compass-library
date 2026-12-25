@@ -80,6 +80,8 @@ use the editor.
 - Keep migration tooling isolated in scripts/r2-migration and manually dispatched GitHub workflows; credentials belong only in Actions secrets, and upload/thumbnail object keys must match the app resolvers.
 
 ## Fresh Games
+
+- GitHub Pages exports enable VITE_ADSENSE_STATIC_HEAD to emit the shared publisher tag directly in the root head; other builds retain hostname-guarded loading, and legal-page exclusions remain intact, so crawlers see the code without editor impressions.
 - Fresh Games is the fourth app section, mounted under /games (src/routes/games*.tsx, src/components/games, src/lib/games, src/styles/games) with its public files under public/fresh-games; namespacing keeps its routes, catalog data and fonts from colliding with the Library's.
 - Game catalog reads go through createCatalogReader (src/lib/games/catalog-reader.ts): server functions read the files through the asset binding, and github.io builds read the same files from the browser, since Pages has no server.
 - Section stylesheets load from src/styles.css, and Fresh Games' design tokens are scoped to html[data-app="games"]; section layouts switch off every other local stylesheet, so a stylesheet imported from a component would be muted.
