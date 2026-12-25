@@ -242,7 +242,7 @@ html.dark .class-hub hr.style1 { border-top-color: var(--border); }
 /* NEW! sticker text: red so it reads on the yellow star in both themes. */
 .class-hub .class-resource-new, .class-hub .class-resource-new span, html.dark .class-hub .btn-info .class-resource-new span { color: #d00000 !important; }
 
-/* Class page with resource-type tabs and subject cards (trial on Primary Six; other classes keep the dropdown hub above). */
+/* Scrolling class sections with full resource names and compact document totals. */
 .class-sections { --tone: var(--catalog-link); box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 14px 20px 96px; font-family: Rubik, sans-serif; font-size: 16px; line-height: 1.4; text-align: left; color: var(--foreground); }
 .class-sections *, .class-sections *::before, .class-sections *::after { box-sizing: border-box; }
 .class-sections a { text-decoration: none; }
@@ -275,6 +275,8 @@ html.dark .class-hub hr.style1 { border-top-color: var(--border); }
 .class-sections__card:hover { background: var(--tone-soft); }
 .class-sections__card .class-sections__icon { width: 56px; height: 56px; border-radius: 16px; }
 .class-sections__name { font-size: 18px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.class-sections__count { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--tone-ink); }
+.class-sections__pick-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 @media (min-width: 560px) {
   .class-sections__picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .class-sections__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

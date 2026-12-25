@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { ClassHubSections, subjectName } from '@/components/class-hub-sections';
 import type { ClassHubData } from '@/lib/class-hubs';
 import p6 from '@/data/class-hubs/p6.html.json';
+import resourceCounts from '@/data/class-resource-counts.json';
 
 const hub = p6 as ClassHubData;
 const classHubs = import.meta.glob<{ default: ClassHubData }>('../data/class-hubs/*.json', { eager: true });
@@ -15,6 +16,13 @@ describe('Stacked-sections class page', () => {
     const expected = data.menus.flatMap(menu => menu.href ? [menu.href] : menu.items.flatMap(item => 'href' in item ? [item.href] : []));
     const shown = Array.from(container.querySelectorAll('a[href]'), link => link.getAttribute('href'));
     expect(shown).toEqual(expect.arrayContaining(expected));
+    const counts: Record<string, number> = resourceCounts.counts;
+    for (const href of expected) {
+      const count = counts[href.slice(1)];
+      expect(count, `Missing count for ${href}`).toBeDefined();
+      const link = Array.from(container.querySelectorAll('a')).find(link => link.getAttribute('href') === href);
+      expect(link).toHaveTextContent(`${count?.toLocaleString('en-US')} ${count === 1 ? 'resource' : 'resources'}`);
+    }
   });
 
   it('shows every section at once, with nothing to switch between', () => {
@@ -26,7 +34,7 @@ describe('Stacked-sections class page', () => {
       expect(section).toBeVisible();
       expect(within(section).getAllByRole('link')).toHaveLength(count);
     }
-    expect(within(screen.getByRole('region', { name: 'Past Papers' })).getByRole('link', { name: 'Kiswahili Past Papers' })).toHaveTextContent(/^Kiswahili$/);
+    expect(within(screen.getByRole('region', { name: 'Past Papers' })).getByRole('link', { name: 'Kiswahili Past Papers' })).toHaveTextContent('Kiswahili Past Papers');
   });
 
   it('names a subject by trimming the resource type', () => {

@@ -1,5 +1,13 @@
 import { ArrowLeft, ArrowRight, BookOpenText, Calculator, CalendarRange, ClipboardCheck, FileText, FlaskConical, FolderOpen, Globe, HeartHandshake, Languages, Monitor, NotebookPen, Package, Palette, type LucideIcon } from 'lucide-react';
 import type { ClassHubData } from '@/lib/class-hubs';
+import resourceCounts from '@/data/class-resource-counts.json';
+
+const counts: Readonly<Record<string, number>> = resourceCounts.counts;
+const resourceCount = (href: string) => counts[href.replace(/^\/+/, '').split(/[?#]/)[0] ?? ''];
+function ResourceCount({ href }: { href: string }) {
+  const count = resourceCount(href);
+  return count === undefined ? null : <span className="class-sections__count">{count.toLocaleString('en-US')} {count === 1 ? 'resource' : 'resources'}</span>;
+}
 
 const SMALL_WORDS = new Set(['of', 'and', 'the']);
 const titleCase = (text: string) => text.toLowerCase().split(/\s+/).map((word, index) => index > 0 && SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
@@ -59,9 +67,9 @@ export function ClassHubSections({ data }: { data: ClassHubData }) {
     {topPicks.length > 0 && <nav className="class-sections__picks" aria-label={`${className} top picks`}>
       {topPicks.map(menu => {
         const { icon: Icon, tone } = SECTIONS[classSectionKey(menu.label)] ?? FALLBACK_SECTION;
-        return <a key={menu.label} className="class-sections__pick" data-tone={tone} href={menu.href}>
+        return <a key={menu.label} className="class-sections__pick" data-tone={tone} href={menu.href} aria-label={titleCase(menu.label)}>
           <span className="class-sections__icon" aria-hidden="true"><Icon size={26} /></span>
-          <span className="class-sections__pick-name">{titleCase(menu.label)}</span>
+          <span className="class-sections__pick-text"><span className="class-sections__pick-name">{titleCase(menu.label)}</span><ResourceCount href={menu.href!} /></span>
           {menu.featured && <span className="class-sections__new">New</span>}
           <ArrowRight className="class-sections__arrow" size={20} aria-hidden="true" />
         </a>;
@@ -78,12 +86,13 @@ export function ClassHubSections({ data }: { data: ClassHubData }) {
       <h2 id={`${key}-heading`}><span className="class-sections__icon" aria-hidden="true"><SectionIcon size={22} /></span>{label}</h2>
       <ul className="class-sections__grid">
         {links.map(link => {
-          const name = subjectName(link.label, menuLabel);
-          const Icon = SUBJECT_ICONS[name.toLowerCase()] ?? SectionIcon;
+          const subject = subjectName(link.label, menuLabel);
+          const Icon = SUBJECT_ICONS[subject.toLowerCase()] ?? SectionIcon;
           return <li key={link.href}>
             <a className="class-sections__card" href={link.href} aria-label={link.label}>
               <span className="class-sections__icon" aria-hidden="true"><Icon size={28} /></span>
-              <span className="class-sections__name">{name}</span>
+              <span className="class-sections__name">{link.label}</span>
+              <ResourceCount href={link.href} />
             </a>
           </li>;
         })}
