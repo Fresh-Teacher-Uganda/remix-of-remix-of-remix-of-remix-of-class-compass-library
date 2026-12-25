@@ -2,6 +2,7 @@ import resources from '../src/data/resource-manifest.json';
 import legacy from '../src/data/legacy/manifest.json';
 // Checked-in copy of the category list (kept in step by src/test/sitemap.test.ts); the app's own list needs path aliases this file cannot use.
 import categorySlugs from '../src/data/freshflix/category-slugs.json';
+import { gamesLandingPaths } from '../src/lib/games/seo-paths';
 
 export const MAX_STATIC_PAGES = 2000;
 export function githubPagesPaths() {
@@ -13,6 +14,7 @@ export function githubPagesPaths() {
     '/freshflix', '/freshflix/live', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
     '/freshflix/privacy', '/freshflix/terms', '/freshflix/dmca',
     ...categorySlugs.map(slug => `/freshflix/category/${slug}`),
+    ...gamesLandingPaths(),
     ...Object.keys(resources).map(path => `/${path}`),
     ...Object.keys(legacy).filter(path => path !== 'index.html').map(path => `/${path}`)])];
   if (paths.length > MAX_STATIC_PAGES) throw new Error('Static page limit exceeded; review the publishing list.');

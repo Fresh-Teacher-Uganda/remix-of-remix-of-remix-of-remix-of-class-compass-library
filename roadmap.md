@@ -107,3 +107,10 @@
 - [x] Show full category-specific names on all class cards.
 - [x] Calculate totals from visible catalog documents, including merged additions and mixed collections.
 - [x] Verify focused tests and desktop/phone class browsing: 55 tests pass (one existing skipped); all 17 class addresses show full names and totals; current-size, phone, dark theme and document navigation checks pass.
+
+# Fresh Games search visibility
+
+- [ ] Add canonical links, matching search/share tags and structured information to games pages; exclude personal history from search.
+- [ ] Include the games homepage, all category hubs and seasonal pages in the sitemap and bounded GitHub Pages export.
+- [ ] Verify metadata, sitemap, focused tests and desktop/phone browsing.
+- [ ] Deploy to fresh-teacher.github.io and submit the sitemap to search engines (waits on the owner’s deployment and webmaster accounts).

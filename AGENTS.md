@@ -87,3 +87,5 @@ use the editor.
 - Section stylesheets load from src/styles.css, and Fresh Games' design tokens are scoped to html[data-app="games"]; section layouts switch off every other local stylesheet, so a stylesheet imported from a component would be muted.
 - Fresh Games keeps its own data-theme switch and never takes the shared dark class (src/lib/theme.ts), so its imported look does not depend on another section's theme choice.
 
+
+- Fresh Games shares the compact category path list between sitemap and bounded Pages exports; only exported landing pages enter that sitemap, because GitHub Pages returns 404 for unexported game URLs.
