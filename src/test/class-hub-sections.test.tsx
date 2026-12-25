@@ -5,12 +5,14 @@ import type { ClassHubData } from '@/lib/class-hubs';
 import p6 from '@/data/class-hubs/p6.html.json';
 
 const hub = p6 as ClassHubData;
+const classHubs = import.meta.glob<{ default: ClassHubData }>('../data/class-hubs/*.json', { eager: true });
 afterEach(cleanup);
 
 describe('Stacked-sections class page', () => {
-  it('keeps every destination of the dropdown version', () => {
-    const { container } = render(<ClassHubSections data={hub} />);
-    const expected = hub.menus.flatMap(menu => menu.href ? [menu.href] : menu.items.flatMap(item => 'href' in item ? [item.href] : []));
+  it.each(Object.entries(classHubs))('keeps every class destination in %s', (_path, module) => {
+    const data = module.default;
+    const { container } = render(<ClassHubSections data={data} />);
+    const expected = data.menus.flatMap(menu => menu.href ? [menu.href] : menu.items.flatMap(item => 'href' in item ? [item.href] : []));
     const shown = Array.from(container.querySelectorAll('a[href]'), link => link.getAttribute('href'));
     expect(shown).toEqual(expect.arrayContaining(expected));
   });
